@@ -134,10 +134,11 @@ body {
 .card-photo {
   width: 100%;
   height: 108px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
   margin: 10px 0 8px;
-  background: #c8e8f2;
+  background: #f2f8fb;
+  padding: 6px;
 }
 .card-price-old {
   font-size: 11px;
@@ -238,10 +239,11 @@ body {
   width: calc(100% - 48px);
   margin: 0 24px;
   height: 185px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 20px;
-  background: #c8e8f2;
+  background: #f2f8fb;
   display: block;
+  padding: 10px;
 }
 .detail-thumbs {
   display: flex;
@@ -250,11 +252,12 @@ body {
 }
 .thumb {
   width: 72px; height: 60px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
-  background: #c8e8f2;
+  background: #f2f8fb;
   opacity: 0.55;
   cursor: pointer;
+  padding: 4px;
 }
 .thumb.active { opacity: 1; outline: 2.5px solid #09202e; }
 
@@ -385,26 +388,26 @@ body {
     <div class="card">
       <div class="card-name">Pickup Deal</div>
       <span class="heart on">♥</span>
-      <img class="card-photo" src="public/photos/cooler-1.jpg" alt="Swamp cooler">
+      <img class="card-photo" src="public/photos/cartoon-small.jpg" alt="Swamp cooler">
       <div class="card-price">$80.00</div>
     </div>
     <div class="card">
       <div class="card-name">Drop &amp; Go</div>
       <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cooler-5.jpg" alt="Cooler outdoor">
+      <img class="card-photo" src="public/photos/cartoon-large.jpg" alt="Cooler outdoor">
       <div class="card-price-old">$120.00</div>
       <div class="card-price">$100.00</div>
     </div>
     <div class="card">
       <div class="card-name">Party Ready</div>
       <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cooler-1.jpg" alt="Party setup">
+      <img class="card-photo" src="public/photos/cartoon-large.jpg" alt="Party setup">
       <div class="card-price">$125.00</div>
     </div>
     <div class="card">
       <div class="card-name">Portacool</div>
       <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cooler-2.jpg" alt="Portacool unit">
+      <img class="card-photo" src="public/photos/cartoon-portacool.jpg" alt="Portacool unit">
       <div class="card-price">$150.00</div>
     </div>
   </div>
@@ -426,12 +429,12 @@ body {
     <div class="detail-fav">♥</div>
   </div>
 
-  <img class="detail-main-photo" src="public/photos/cooler-2.jpg" alt="Portacool">
+  <img class="detail-main-photo" src="public/photos/cartoon-portacool.jpg" alt="Portacool">
 
   <div class="detail-thumbs">
-    <img class="thumb active" src="public/photos/cooler-2.jpg" alt="">
-    <img class="thumb" src="public/photos/cooler-1.jpg" alt="">
-    <img class="thumb" src="public/photos/cooler-5.jpg" alt="">
+    <img class="thumb active" src="public/photos/cartoon-portacool.jpg" alt="">
+    <img class="thumb" src="public/photos/cartoon-large.jpg" alt="">
+    <img class="thumb" src="public/photos/cartoon-small.jpg" alt="">
   </div>
 
   <div class="detail-info">
