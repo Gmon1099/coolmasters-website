@@ -3,484 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cool Masters — Swamp Cooler Rentals Las Vegas</title>
+<title>Cool Masters — Event Cooler Rentals Las Vegas</title>
+<meta name="description" content="Portable swamp cooler rentals for parties, weddings and outdoor events in Las Vegas. Same-day delivery available.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
+:root {
+  --blue:       hsl(218, 84%, 43%);
+  --ink:        hsl(218, 48%, 13%);
+  --bg:         hsl(216, 33%, 97%);
+  --secondary:  hsl(214, 63%, 94%);
+  --muted:      hsl(216, 22%, 42%);
+  --border:     hsl(216, 28%, 86%);
+  --cream:      hsl(36, 22%, 95%);
+  --cream-line: hsl(36, 20%, 88%);
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  background: #daedf6;
-  color: #09202e;
+  background: var(--bg);
+  color: var(--ink);
   font-family: 'DM Sans', system-ui, sans-serif;
-  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
-.app {
-  max-width: 430px;
-  margin: 0 auto;
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-}
+.app { max-width: 430px; margin: 0 auto; }
 
-.nav {
+/* Header */
+header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 24px 10px;
+  padding: 18px 20px 14px;
 }
-.nav-logo {
+.logo {
   font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  color: #09202e;
-  letter-spacing: -0.5px;
+  font-weight: 900; font-size: 19px;
+  color: var(--ink); letter-spacing: -0.5px;
 }
-.nav-icon {
-  width: 40px; height: 40px;
-  background: white;
-  border-radius: 50%;
+.logo em { font-style: normal; color: var(--blue); }
+.logo-sub {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-top: 3px;
+}
+.header-right { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+  width: 40px; height: 40px; background: white;
+  border: none; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 10px rgba(9,32,46,0.10);
-  color: #09202e;
-  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(21,48,100,.12);
+  color: var(--ink); cursor: pointer;
+}
+.btn-quote {
+  background: var(--blue); color: white;
+  border: none; border-radius: 100px;
+  padding: 10px 18px; font-size: 13px;
+  font-weight: 600; font-family: inherit; cursor: pointer;
 }
 
-.hero {
-  padding: 10px 24px 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+/* Hero */
+.hero { padding: 4px 20px 0; }
+.eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 10px;
 }
-.hero-num {
+.hero-headline {
   font-family: 'Syne', sans-serif;
-  font-size: 80px;
-  font-weight: 900;
-  line-height: 0.88;
-  color: #09202e;
-  letter-spacing: -4px;
-}
-.hero-label {
-  font-size: 22px;
-  font-weight: 700;
-  color: #09202e;
-  margin-top: 10px;
-  line-height: 1.1;
+  font-weight: 900; font-size: 44px;
+  line-height: 0.93; letter-spacing: -2px;
+  color: var(--ink); margin-bottom: 10px;
 }
 .hero-sub {
-  font-size: 13px;
-  color: #5a7a8a;
-  margin-top: 5px;
+  font-size: 15px; line-height: 1.5;
+  color: var(--muted); margin-bottom: 18px; max-width: 280px;
 }
-.hero-filter {
-  width: 42px; height: 42px;
+.hero-photo {
+  width: 100%; height: 230px;
+  object-fit: cover; object-position: center 20%;
+  border-radius: 22px; display: block;
+  background: var(--secondary);
+}
+
+/* Event strip */
+.event-strip {
+  display: flex; justify-content: space-around;
+  padding: 20px; margin-top: 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: white;
-  border-radius: 14px;
+}
+.event-type { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.event-icon {
+  width: 44px; height: 44px;
+  background: var(--secondary); border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 10px rgba(9,32,46,0.10);
-  margin-top: 8px;
-  cursor: pointer;
+  color: var(--blue);
 }
+.event-label { font-size: 11px; font-weight: 500; color: var(--muted); }
 
-.search {
-  margin: 4px 24px 20px;
-  background: white;
-  border-radius: 100px;
-  padding: 13px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 2px 10px rgba(9,32,46,0.07);
+/* Packages */
+.packages { background: var(--cream); padding: 28px 20px 24px; }
+.pkg-heading { text-align: center; margin-bottom: 20px; }
+.pkg-heading-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
 }
-.search input {
-  border: none; outline: none;
-  font-size: 14px; color: #5a7a8a;
-  font-family: inherit; flex: 1;
-  background: transparent;
-}
-
-.grid-label {
-  padding: 0 24px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #5a7a8a;
-  margin-bottom: 14px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  padding: 0 24px;
-}
-.card {
-  background: white;
-  border-radius: 20px;
-  padding: 14px;
-  box-shadow: 0 2px 14px rgba(9,32,46,0.07);
-  position: relative;
-  cursor: pointer;
-  transition: transform 0.18s;
-}
-.card:active { transform: scale(0.97); }
-.card-name {
-  font-weight: 600;
-  font-size: 14px;
-  color: #09202e;
-}
-.card-photo {
-  width: 100%;
-  height: 108px;
-  object-fit: contain;
-  border-radius: 12px;
-  margin: 10px 0 8px;
-  background: #f2f8fb;
-  padding: 6px;
-}
-.card-price-old {
-  font-size: 11px;
-  color: #a0bcc8;
-  text-decoration: line-through;
-  margin-bottom: 1px;
-}
-.card-price {
+.pkg-heading-title {
   font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 19px;
-  color: #09202e;
+  font-weight: 800; font-size: 24px;
+  color: var(--ink); letter-spacing: -0.5px;
 }
-.heart {
-  position: absolute;
-  top: 12px; right: 12px;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-}
-.heart.on { color: #f04060; }
-.heart.off { color: #c0d8e4; }
+.pkg-cards { display: flex; flex-direction: column; gap: 12px; }
 
-.photo-card {
-  margin: 22px 24px 0;
-  border-radius: 26px;
-  overflow: hidden;
-  position: relative;
-  height: 310px;
+.pkg-card {
+  background: white; border-radius: 20px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 1px 6px rgba(21,48,100,.07);
 }
-.photo-card img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+.pkg-card.featured {
+  background: var(--ink);
+  box-shadow: 0 4px 18px rgba(21,48,100,.22);
 }
-.photo-card-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(170deg, transparent 35%, rgba(9,32,46,0.82) 100%);
+.pkg-img {
+  width: 86px; height: 86px;
+  object-fit: contain; border-radius: 14px;
+  flex-shrink: 0; background: var(--bg); padding: 5px;
 }
-.photo-card-headline {
-  position: absolute;
-  top: 24px; left: 24px; right: 24px;
+.pkg-card.featured .pkg-img { background: rgba(255,255,255,0.08); }
+.pkg-info { flex: 1; min-width: 0; }
+.pkg-name {
   font-family: 'Syne', sans-serif;
-  font-weight: 900;
-  font-size: 48px;
-  line-height: 0.95;
-  color: white;
-  letter-spacing: -2px;
+  font-weight: 800; font-size: 16px;
+  color: var(--ink); margin-bottom: 2px;
 }
-.photo-card-btn {
-  position: absolute;
-  bottom: 22px; left: 22px; right: 22px;
-  background: #09202e;
-  color: white;
-  border: none;
-  border-radius: 100px;
-  padding: 17px;
-  font-size: 16px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.detail-header {
-  display: flex;
-  align-items: center;
-  padding: 22px 24px 14px;
-  gap: 12px;
-}
-.detail-back {
-  width: 36px; height: 36px;
-  background: white;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(9,32,46,0.10);
-  cursor: pointer;
-  color: #09202e;
-}
-.detail-title-sm {
-  font-weight: 600;
-  font-size: 15px;
-  flex: 1;
-  text-align: center;
-  color: #09202e;
-}
-.detail-fav {
-  width: 36px; height: 36px;
-  background: white;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(9,32,46,0.10);
-  color: #f04060;
-  cursor: pointer;
-  font-size: 17px;
-}
-
-.detail-main-photo {
-  width: calc(100% - 48px);
-  margin: 0 24px;
-  height: 185px;
-  object-fit: contain;
-  border-radius: 20px;
-  background: #f2f8fb;
-  display: block;
-  padding: 10px;
-}
-.detail-thumbs {
-  display: flex;
-  gap: 10px;
-  padding: 12px 24px 0;
-}
-.thumb {
-  width: 72px; height: 60px;
-  object-fit: contain;
-  border-radius: 12px;
-  background: #f2f8fb;
-  opacity: 0.55;
-  cursor: pointer;
-  padding: 4px;
-}
-.thumb.active { opacity: 1; outline: 2.5px solid #09202e; }
-
-.detail-info {
-  padding: 18px 24px 0;
-}
-.detail-name {
+.pkg-card.featured .pkg-name { color: white; }
+.pkg-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+.pkg-card.featured .pkg-desc { color: rgba(255,255,255,.55); }
+.pkg-price-row { display: flex; align-items: baseline; gap: 4px; }
+.pkg-price {
   font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 28px;
-  color: #09202e;
-  letter-spacing: -1px;
+  font-weight: 900; font-size: 28px; letter-spacing: -1px;
+  color: var(--blue);
 }
-.detail-pricing {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 4px;
-}
-.detail-price {
-  font-family: 'Syne', sans-serif;
-  font-size: 30px;
-  font-weight: 700;
-  color: #09202e;
-}
-.detail-price-was {
-  font-size: 15px;
-  color: #a0bcc8;
-  text-decoration: line-through;
-}
-.detail-badge {
-  margin-left: auto;
-  background: #eaf4f8;
-  color: #3a6a80;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 100px;
-}
+.pkg-card.featured .pkg-price { color: hsl(214, 90%, 72%); }
+.pkg-per { font-size: 12px; color: var(--muted); }
+.pkg-card.featured .pkg-per { color: rgba(255,255,255,.45); }
 
-.specs-row {
-  display: flex;
-  margin-top: 18px;
-  border-top: 1px solid #eaf4f8;
-  padding-top: 16px;
-}
-.spec { flex: 1; text-align: center; border-right: 1px solid #eaf4f8; }
-.spec:last-child { border-right: none; }
-.spec-label { font-size: 12px; color: #8aabb8; margin-bottom: 3px; }
-.spec-val { font-weight: 700; font-size: 14px; color: #09202e; }
-
+/* CTA */
+.cta-section { background: var(--cream); padding: 4px 20px 24px; }
 .btn-book {
-  display: block;
-  width: calc(100% - 48px);
-  margin: 18px 24px 0;
-  background: #09202e;
-  color: white;
-  border: none;
-  border-radius: 100px;
-  padding: 18px;
-  font-size: 17px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; width: 100%; min-height: 56px;
+  background: var(--blue); color: white; border: none;
+  border-radius: 100px; font-size: 17px; font-weight: 700;
+  font-family: inherit; cursor: pointer; letter-spacing: -0.2px;
+  transition: background 0.15s, transform 0.1s;
 }
-.btn-book:hover { background: #0d2f42; }
+.btn-book:hover { background: hsl(218, 84%, 38%); }
+.btn-book:active { transform: scale(0.985); }
 
-.bottom-nav {
-  margin-top: 28px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 16px 24px 28px;
-  background: white;
-  border-radius: 26px 26px 0 0;
-  box-shadow: 0 -4px 24px rgba(9,32,46,0.08);
+/* Trust bar */
+.trust-bar {
+  background: var(--cream); display: flex;
+  border-top: 1px solid var(--cream-line);
+  padding: 20px 20px 40px;
 }
-.bnav-item {
-  display: flex; flex-direction: column;
-  align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 500;
-  color: #a0bcc8; cursor: pointer;
+.trust-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; text-align: center; padding: 0 4px;
 }
-.bnav-item.on { color: #09202e; }
-.bnav-dot {
-  width: 5px; height: 5px;
-  border-radius: 50%; background: #09202e;
-  margin-bottom: -2px;
+.trust-item + .trust-item { border-left: 1px solid var(--cream-line); }
+.trust-icon { color: var(--blue); }
+.trust-label { font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.3; max-width: 64px; }
+
+@media (min-width: 431px) {
+  .app {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    min-height: 100vh;
+  }
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <nav class="nav">
-    <div class="nav-logo">Cool Masters</div>
-    <div class="nav-icon">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
-      </svg>
-    </div>
-  </nav>
-
-  <div class="hero">
+  <header>
     <div>
-      <div class="hero-num">8</div>
-      <div class="hero-label">Units<br>Available</div>
-      <div class="hero-sub">Las Vegas · Same-day delivery</div>
+      <div class="logo">Cool <em>Masters</em></div>
+      <div class="logo-sub">Event Cooler Rentals</div>
     </div>
-    <div class="hero-filter">
-      <svg width="18" height="18" fill="none" stroke="#09202e" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-      </svg>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Call us">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.9 10.81 19.79 19.79 0 01.84 2.18 2 2 0 012.83 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </button>
+      <button class="btn-quote">Get a quote</button>
     </div>
-  </div>
+  </header>
 
-  <div class="search">
-    <svg width="16" height="16" fill="none" stroke="#8aabb8" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-    </svg>
-    <input type="text" placeholder="Search packages...">
-  </div>
+  <section class="hero">
+    <div class="eyebrow">Las Vegas · Event Rentals</div>
+    <h1 class="hero-headline">Event<br>Cooling<br>Rentals.</h1>
+    <p class="hero-sub">Keep your guests comfortable at any outdoor event in Las Vegas.</p>
+    <img class="hero-photo" src="public/photos/cooler-5.jpg" alt="Portable swamp cooler at an outdoor Las Vegas event">
+  </section>
 
-  <div class="grid-label">Packages</div>
-  <div class="grid">
-    <div class="card">
-      <div class="card-name">Pickup Deal</div>
-      <span class="heart on">♥</span>
-      <img class="card-photo" src="public/photos/cartoon-small.jpg" alt="Swamp cooler">
-      <div class="card-price">$80.00</div>
-    </div>
-    <div class="card">
-      <div class="card-name">Drop &amp; Go</div>
-      <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cartoon-large.jpg" alt="Cooler outdoor">
-      <div class="card-price-old">$120.00</div>
-      <div class="card-price">$100.00</div>
-    </div>
-    <div class="card">
-      <div class="card-name">Party Ready</div>
-      <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cartoon-large.jpg" alt="Party setup">
-      <div class="card-price">$125.00</div>
-    </div>
-    <div class="card">
-      <div class="card-name">Portacool</div>
-      <span class="heart off">♡</span>
-      <img class="card-photo" src="public/photos/cartoon-portacool.jpg" alt="Portacool unit">
-      <div class="card-price">$150.00</div>
-    </div>
-  </div>
-
-  <div class="photo-card">
-    <img src="public/photos/cooler-5.jpg" alt="Cooler at event">
-    <div class="photo-card-overlay"></div>
-    <div class="photo-card-headline">Stay<br>Cool<br>Vegas</div>
-    <button class="photo-card-btn">Book Your Cooler →</button>
-  </div>
-
-  <div class="detail-header">
-    <div class="detail-back">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-    </div>
-    <div class="detail-title-sm">Choose Your Package</div>
-    <div class="detail-fav">♥</div>
-  </div>
-
-  <img class="detail-main-photo" src="public/photos/cartoon-portacool.jpg" alt="Portacool">
-
-  <div class="detail-thumbs">
-    <img class="thumb active" src="public/photos/cartoon-portacool.jpg" alt="">
-    <img class="thumb" src="public/photos/cartoon-large.jpg" alt="">
-    <img class="thumb" src="public/photos/cartoon-small.jpg" alt="">
-  </div>
-
-  <div class="detail-info">
-    <div class="detail-name">Party Ready</div>
-    <div class="detail-pricing">
-      <span class="detail-price">$125.00</span>
-      <span class="detail-price-was">$160.00</span>
-      <span class="detail-badge">1 unit</span>
-    </div>
-    <div class="specs-row">
-      <div class="spec">
-        <div class="spec-label">CFM</div>
-        <div class="spec-val">10,000</div>
+  <div class="event-strip">
+    <div class="event-type">
+      <div class="event-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
-      <div class="spec">
-        <div class="spec-label">Coverage</div>
-        <div class="spec-val">2,200 ft²</div>
+      <span class="event-label">Parties</span>
+    </div>
+    <div class="event-type">
+      <div class="event-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
       </div>
-      <div class="spec">
-        <div class="spec-label">Setup</div>
-        <div class="spec-val">Included</div>
+      <span class="event-label">Weddings</span>
+    </div>
+    <div class="event-type">
+      <div class="event-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
       </div>
+      <span class="event-label">Birthdays</span>
+    </div>
+    <div class="event-type">
+      <div class="event-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <span class="event-label">Events</span>
     </div>
   </div>
 
-  <button class="btn-book">Book Now</button>
+  <section class="packages">
+    <div class="pkg-heading">
+      <div class="pkg-heading-eyebrow">Simple. Reliable. Event Ready.</div>
+      <div class="pkg-heading-title">Our Rental Packages</div>
+    </div>
+    <div class="pkg-cards">
 
-  <div class="bottom-nav">
-    <div class="bnav-item on">
-      <div class="bnav-dot"></div>
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-      <span>Home</span>
+      <div class="pkg-card">
+        <img class="pkg-img" src="public/photos/cartoon-small.jpg" alt="Standard swamp cooler">
+        <div class="pkg-info">
+          <div class="pkg-name">Pickup &amp; Save</div>
+          <div class="pkg-desc">You pick up and return.</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$80</span>
+            <span class="pkg-per">per cooler</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card featured">
+        <img class="pkg-img" src="public/photos/cartoon-large.jpg" alt="Swamp cooler delivery service">
+        <div class="pkg-info">
+          <div class="pkg-name">Drop &amp; Go</div>
+          <div class="pkg-desc">We deliver and pick it up.</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$100</span>
+            <span class="pkg-per">per cooler</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card">
+        <img class="pkg-img" src="public/photos/cartoon-large.jpg" alt="Full service cooler rental">
+        <div class="pkg-info">
+          <div class="pkg-name">Party Ready</div>
+          <div class="pkg-desc">We deliver, set up and pick up.</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$125</span>
+            <span class="pkg-per">per cooler</span>
+          </div>
+        </div>
+      </div>
+
     </div>
-    <div class="bnav-item">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-      </svg>
-      <span>Book</span>
+  </section>
+
+  <div class="cta-section">
+    <button class="btn-book">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Book Your Event
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <div class="trust-label">Powerful Cooling</div>
     </div>
-    <div class="bnav-item">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
-        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
-      </svg>
-      <span>Contact</span>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="trust-label">Las Vegas Local Service</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="trust-label">Trusted &amp; Reliable</div>
     </div>
   </div>
 
