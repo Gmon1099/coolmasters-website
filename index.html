@@ -6,797 +6,997 @@
 <title>Cool Masters — Event Cooler Rentals Las Vegas</title>
 <meta name="description" content="Portable swamp cooler rentals for parties, weddings and outdoor events in Las Vegas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg:         hsl(185, 18%, 98%);
-  --fg:         hsl(190, 28%, 11%);
-  --teal:       hsl(183, 52%, 36%);
-  --teal-pale:  hsl(183, 45%, 94%);
-  --teal-mid:   hsl(183, 35%, 88%);
-  --teal-glow:  hsl(183, 52%, 36%, 0.15);
-  --muted:      hsl(190, 10%, 48%);
-  --border:     hsl(185, 16%, 89%);
-  --card:       hsl(0, 0%, 100%);
-  --stage-bg:   hsl(183, 30%, 93%);
+  --bg:        hsl(210, 20%, 99%);
+  --fg:        hsl(215, 25%, 12%);
+  --blue:      hsl(218, 72%, 48%);
+  --blue-fg:   hsl(0, 0%, 100%);
+  --muted:     hsl(215, 12%, 46%);
+  --border:    hsl(214, 18%, 91%);
+  --card:      hsl(0, 0%, 100%);
+  --accent:    hsl(218, 60%, 96%);
+  --secondary: hsl(214, 20%, 96%);
 }
 
-html { background: var(--bg); }
-body {
+html, body {
+  height: 100%;
   background: var(--bg);
   color: var(--fg);
   font-family: 'DM Sans', system-ui, sans-serif;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
-/* ── ANIMATIONS ── */
+/* ── KEYFRAMES ── */
 @media (prefers-reduced-motion: no-preference) {
+
   @keyframes float {
-    0%, 100% { transform: perspective(600px) translateY(0px) rotateY(-6deg) rotateX(2deg); }
-    50%       { transform: perspective(600px) translateY(-20px) rotateY(6deg) rotateX(-2deg); }
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+    0%,100% { transform: perspective(600px) translateY(0px)   rotateY(-7deg) rotateX(2deg); }
+    50%      { transform: perspective(600px) translateY(-18px) rotateY(7deg)  rotateX(-2deg); }
   }
   @keyframes glow-pulse {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50%       { opacity: 0.75; transform: scale(1.08); }
+    0%,100% { opacity: 0.35; transform: scale(1); }
+    50%      { opacity: 0.6;  transform: scale(1.12); }
   }
-  .floating { animation: float 5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-  .glow-disc { animation: glow-pulse 5s ease-in-out infinite; }
-  .rise-1 { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .rise-2 { animation: rise 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .rise-3 { animation: rise 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .rise-4 { animation: rise 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .rise-5 { animation: rise 0.6s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes bounce-num {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.3) rotate(-3deg); }
+    60%  { transform: scale(0.88); }
+    80%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes rise-stagger {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes progress-grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes draw-check {
+    from { stroke-dashoffset: 44; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes pop-circle {
+    0%   { transform: scale(0); opacity: 0; }
+    65%  { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes shimmer-slide {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes flip-out {
+    from { transform: perspective(400px) rotateY(0deg); opacity: 1; }
+    to   { transform: perspective(400px) rotateY(60deg); opacity: 0; }
+  }
+  @keyframes flip-in {
+    from { transform: perspective(400px) rotateY(-60deg); opacity: 0; }
+    to   { transform: perspective(400px) rotateY(0deg);   opacity: 1; }
+  }
+
+  .is-floating { animation: float 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+  .glow-disc   { animation: glow-pulse 5.5s ease-in-out infinite; }
+
+  .rise-1 { animation: rise-stagger 0.55s 0.05s cubic-bezier(0.16,1,0.3,1) both; }
+  .rise-2 { animation: rise-stagger 0.55s 0.12s cubic-bezier(0.16,1,0.3,1) both; }
+  .rise-3 { animation: rise-stagger 0.55s 0.20s cubic-bezier(0.16,1,0.3,1) both; }
+  .rise-4 { animation: rise-stagger 0.55s 0.28s cubic-bezier(0.16,1,0.3,1) both; }
+
+  .progress-seg.done .progress-fill {
+    animation: progress-grow 0.4s cubic-bezier(0.16,1,0.3,1) both;
+    transform-origin: left;
+  }
+
+  .flip-out-anim { animation: flip-out 0.18s ease-in forwards; }
+  .flip-in-anim  { animation: flip-in  0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+  .success-icon { animation: pop-circle 0.5s 0.1s cubic-bezier(0.16,1,0.3,1) both; }
+  .check-path   {
+    stroke-dasharray: 44;
+    stroke-dashoffset: 44;
+    animation: draw-check 0.5s 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  .bounce-anim { animation: bounce-num 0.4s cubic-bezier(0.16,1,0.3,1); }
 }
 
-/* ── NAV ── */
-nav {
+/* ── SHELL ── */
+.shell {
+  max-width: 420px;
+  margin: 0 auto;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── HEADER ── */
+.hdr {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
 }
 .wordmark {
   font-family: 'Syne', sans-serif;
   font-weight: 600;
   font-size: 16px;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.3px;
   color: var(--fg);
 }
-.wordmark span { color: var(--teal); }
-.nav-loc {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.wordmark b { color: var(--blue); font-weight: 600; }
+.step-label {
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
 }
-.nav-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: hsl(142, 55%, 44%);
-}
 
-/* ── HERO STAGE ── */
-.stage {
-  margin: 0 16px;
-  border-radius: 24px;
-  background: var(--stage-bg);
+/* ── PROGRESS ── */
+.progress {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  padding: 14px 24px;
+}
+.progress-seg {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 100px;
   overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 100px;
+}
+.progress-seg.done .progress-fill { transform: scaleX(1); }
+
+/* ── SCREENS ── */
+.screens {
+  flex: 1;
   position: relative;
+  overflow: hidden;
+}
+.screen {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 32px 24px 28px;
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  scrollbar-width: none;
 }
-.stage-label {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 24px;
-}
-.stage-product {
+.screen::-webkit-scrollbar { display: none; }
+.screen.active { transform: translateX(0); }
+.screen.past   { transform: translateX(-100%); }
+
+/* ── SCREEN 1: PACKAGE ── */
+.pkg-hero {
   position: relative;
+  height: 52vw;
+  max-height: 230px;
+  flex-shrink: 0;
+  background: var(--secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 220px;
-  height: 220px;
+  overflow: hidden;
+  perspective: 800px;
+}
+/* animated gradient shimmer behind product */
+.pkg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 55%,
+    hsl(218, 72%, 65%, 0.18) 0%, transparent 70%);
+  pointer-events: none;
 }
 .glow-disc {
   position: absolute;
-  inset: 20px;
+  width: 55%;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, hsl(183, 60%, 55%, 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, hsl(218, 80%, 65%, 0.32) 0%, transparent 68%);
+  pointer-events: none;
+  left: 50%; top: 55%;
+  transform: translate(-50%, -50%);
 }
-.product-img {
+.pkg-hero-img {
+  height: 82%;
+  width: auto;
+  object-fit: contain;
   position: relative;
   z-index: 1;
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 40px hsl(183, 50%, 25%, 0.25));
+  filter: drop-shadow(0 16px 32px hsl(215,25%,12%,0.22));
 }
-.stage-caption {
-  margin-top: 20px;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: hsl(183, 20%, 55%);
-  text-align: center;
-}
+.pkg-hero-img.is-floating { }
 
-/* ── HEADLINE BLOCK ── */
-.headline-block {
-  padding: 36px 24px 28px;
+.pkg-nav {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 2;
 }
-.hl-eyebrow {
+.pkg-arrow {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg);
+  cursor: pointer;
+  pointer-events: all;
+  box-shadow: 0 2px 10px hsl(215,25%,12%,0.08);
+  transition: transform 0.12s, box-shadow 0.12s;
+  z-index: 2;
+}
+.pkg-arrow:active { transform: scale(0.88); box-shadow: none; }
+.pkg-arrow svg { flex-shrink: 0; }
+
+.pkg-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 2;
+}
+.pkg-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.25s, transform 0.25s;
+}
+.pkg-dot.on { background: var(--blue); transform: scale(1.3); }
+
+.pkg-info {
+  padding: 24px 24px 16px;
+  flex: 1;
+}
+.pkg-eyebrow {
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 10px;
 }
-.hl-h1 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 500;
-  font-size: clamp(32px, 9vw, 42px);
-  letter-spacing: -1.8px;
-  line-height: 1.0;
-  color: var(--fg);
-  margin-bottom: 14px;
-}
-.hl-h1 em {
-  font-style: normal;
-  color: var(--teal);
-}
-.hl-body {
-  font-size: 14px;
-  font-weight: 300;
-  color: var(--muted);
-  line-height: 1.65;
-  margin-bottom: 20px;
-  max-width: 320px;
-}
-.tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
-.tag {
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  padding: 5px 13px;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-  background: var(--card);
-}
-
-/* ── PACKAGE SECTION ── */
-.pkg-section {
-  padding: 0 24px 24px;
-}
-.section-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
-/* TABS */
-.pkg-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--teal-pale);
-  border: 1px solid var(--teal-mid);
-  border-radius: 16px;
-  padding: 4px;
-  gap: 2px;
-  margin-bottom: 20px;
-}
-.pkg-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px 6px;
-  border-radius: 12px;
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: inherit;
-  transition: background 0.18s, color 0.18s;
-  gap: 2px;
-}
-.pkg-tab .tab-name {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.18s;
-  line-height: 1.2;
-  text-align: center;
-}
-.pkg-tab .tab-price {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.5px;
-  color: hsl(183, 20%, 60%);
-  transition: color 0.18s;
-}
-.pkg-tab.active {
-  background: var(--card);
-  box-shadow: 0 1px 6px hsl(183, 30%, 20%, 0.1);
-}
-.pkg-tab.active .tab-name { color: var(--fg); }
-.pkg-tab.active .tab-price { color: var(--teal); }
-
-/* DETAIL CARD */
-.pkg-detail {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 22px 20px 20px;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.08s linear, box-shadow 0.2s;
-}
-.pkg-detail:hover {
-  box-shadow: 0 12px 36px hsl(183, 30%, 20%, 0.09);
-}
-.detail-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 14px;
-}
-.detail-left {}
-.detail-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  letter-spacing: -0.5px;
-  color: var(--fg);
-  margin-bottom: 4px;
-}
-.detail-desc {
-  font-size: 12px;
-  font-weight: 300;
-  color: var(--muted);
-  line-height: 1.5;
-  max-width: 180px;
-}
-.detail-price-col {
-  text-align: right;
-  flex-shrink: 0;
-}
-.detail-price {
+.pkg-name {
   font-family: 'Syne', sans-serif;
   font-weight: 600;
   font-size: 32px;
-  letter-spacing: -1.8px;
-  color: var(--teal);
-  line-height: 1;
+  letter-spacing: -1.2px;
+  line-height: 1.0;
+  color: var(--fg);
+  margin-bottom: 8px;
+  transition: opacity 0.2s;
 }
-.detail-per {
-  font-size: 11px;
+.pkg-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.pkg-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.pkg-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 48px;
+  letter-spacing: -2.5px;
+  color: var(--blue);
+  line-height: 1;
+  display: inline-block;
+}
+.pkg-price-unit {
+  font-size: 13px;
   font-weight: 300;
   color: var(--muted);
 }
-.detail-img-wrap {
-  height: 130px;
-  background: var(--stage-bg);
+.pkg-includes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pkg-include {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.pkg-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+/* ── SCREEN 2: QUANTITY ── */
+.qty-screen {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.screen-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.screen-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -1px;
+  color: var(--fg);
+  margin-bottom: 32px;
+}
+.qty-selected-pkg {
+  background: var(--accent);
+  border: 1px solid hsl(218, 60%, 88%);
   border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.qty-pkg-name {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.qty-pkg-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  color: var(--fg);
+}
+
+.stepper {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
-  overflow: hidden;
+  gap: 28px;
+  margin-bottom: 36px;
 }
-.detail-img {
-  height: 105px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 18px hsl(183, 30%, 20%, 0.18));
-  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.16,1,0.3,1);
-}
-.detail-features {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.detail-feature {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 300;
-  color: var(--muted);
-}
-.feat-check {
-  width: 18px; height: 18px;
+.stepper-btn {
+  width: 56px; height: 56px;
   border-radius: 50%;
-  background: var(--teal-pale);
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.feat-check svg { stroke: var(--teal); }
-
-/* ── QUANTITY ── */
-.qty-section {
-  padding: 0 24px 20px;
-}
-.qty-card {
+  border: 1px solid var(--border);
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.qty-left {}
-.qty-label {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: block;
-  margin-bottom: 2px;
-}
-.qty-total {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
+  color: var(--fg);
   font-size: 24px;
-  letter-spacing: -1px;
-  color: var(--fg);
-  display: block;
-}
-.qty-breakdown {
-  font-size: 11px;
   font-weight: 300;
-  color: var(--muted);
-  display: block;
-  margin-top: 1px;
-}
-.qty-ctrl {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  overflow: hidden;
-  background: hsl(185, 18%, 97%);
-}
-.qty-btn {
-  width: 42px; height: 42px;
-  display: flex; align-items: center; justify-content: center;
-  background: none; border: none;
-  font-size: 18px; font-weight: 300; font-family: inherit;
-  color: var(--fg); cursor: pointer;
-}
-.qty-btn:active { background: var(--teal-pale); }
-.qty-num {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  min-width: 28px;
-  text-align: center;
-  color: var(--fg);
-}
-
-/* ── CTA ── */
-.cta-section { padding: 0 24px 28px; }
-.cta-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 60px;
-  background: var(--fg);
-  color: white;
-  border: none;
-  border-radius: 18px;
-  padding: 0 24px;
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.1s, opacity 0.1s;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px hsl(215,25%,12%,0.06);
+  transition: transform 0.08s, background 0.14s, box-shadow 0.14s;
 }
-.cta-btn:active { transform: scale(0.985); opacity: 0.9; }
-.cta-left {}
-.cta-pkg {
+.stepper-btn:active {
+  transform: scale(0.86);
+  box-shadow: none;
+  background: var(--accent);
+}
+.stepper-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 72px;
+  letter-spacing: -4px;
+  color: var(--fg);
+  line-height: 1;
+  min-width: 80px;
+  text-align: center;
+  display: inline-block;
+}
+.stepper-label {
   display: block;
-  font-size: 10px;
+  text-align: center;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 2px;
-}
-.cta-label {
-  display: block;
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.3px;
-}
-.cta-price {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -1px;
-  color: hsl(183, 70%, 65%);
+  color: var(--muted);
+  margin-top: -8px;
+  margin-bottom: 36px;
 }
 
-/* ── TRUST ── */
-.trust-row {
+.total-card {
+  background: var(--fg);
+  border-radius: 20px;
+  padding: 22px 24px;
   display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 0 24px 36px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
 }
-.trust-row::-webkit-scrollbar { display: none; }
-.trust-pill {
-  flex-shrink: 0;
-  display: flex; align-items: center; gap: 8px;
-  background: var(--card);
+/* shimmer stripe on dark card */
+.total-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    transparent 35%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 65%);
+  background-size: 200% 100%;
+  animation: shimmer-slide 3.5s linear infinite;
+  pointer-events: none;
+}
+.total-left-col { display: flex; flex-direction: column; gap: 4px; }
+.total-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.total-breakdown {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+}
+.total-amount {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  letter-spacing: -2px;
+  color: white;
+}
+
+/* ── SCREEN 3: DETAILS ── */
+.details-screen { padding: 32px 24px; }
+.summary-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.summary-pill {
+  background: var(--secondary);
   border: 1px solid var(--border);
   border-radius: 100px;
-  padding: 9px 15px;
-  white-space: nowrap;
-  font-size: 12px; font-weight: 400; color: var(--fg);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
 }
-.trust-icon { font-size: 14px; }
+.summary-pill.blue {
+  background: var(--accent);
+  border-color: hsl(218, 60%, 86%);
+  color: var(--blue);
+  font-weight: 500;
+}
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+}
+.form-input::placeholder { color: hsl(215, 12%, 70%); }
+.form-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px hsl(218, 72%, 48%, 0.12);
+}
 
-/* ── FOOTER ── */
-footer {
+/* ── FOOTER BAR ── */
+.foot {
+  flex-shrink: 0;
+  padding: 16px 24px 28px;
   border-top: 1px solid var(--border);
-  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  background: var(--blue);
+  color: var(--blue-fg);
+  border: none;
+  border-radius: 100px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 24px hsl(218, 72%, 48%, 0.28);
+  transition: transform 0.1s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+/* shimmer on CTA button */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    transparent 35%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 65%);
+  background-size: 200% 100%;
+  animation: shimmer-slide 2.8s linear infinite;
+  pointer-events: none;
+}
+.btn-primary:active {
+  transform: scale(0.985);
+  box-shadow: 0 3px 12px hsl(218, 72%, 48%, 0.18);
+}
+.btn-back {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  text-align: center;
+}
+
+/* ── SUCCESS ── */
+.success-screen {
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.success-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+.success-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -1px;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+.success-body {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 280px;
+  margin-bottom: 36px;
+}
+.success-detail {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.success-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.footer-wm { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px; color: var(--fg); }
-.footer-wm span { color: var(--teal); }
-.footer-loc { font-size: 11px; font-weight: 300; color: var(--muted); }
+.success-row-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.success-row-val { font-size: 14px; font-weight: 400; color: var(--fg); }
 
-/* ── MODAL ── */
-.modal-bg {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.45);
-  display: flex; align-items: flex-end;
-  z-index: 100;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.25s;
-}
-.modal-bg.open { opacity: 1; pointer-events: all; }
-.modal {
-  width: 100%; max-width: 480px; margin: 0 auto;
-  background: var(--card);
-  border-radius: 28px 28px 0 0;
-  padding: 24px 24px 40px;
-  transform: translateY(100%);
-  transition: transform 0.32s cubic-bezier(0.16,1,0.3,1);
-}
-.modal-bg.open .modal { transform: translateY(0); }
-.modal-handle {
-  width: 36px; height: 4px; border-radius: 2px;
-  background: var(--border); margin: 0 auto 20px;
-}
-.modal-title {
-  font-family: 'Syne', sans-serif; font-weight: 600;
-  font-size: 20px; letter-spacing: -0.5px; color: var(--fg); margin-bottom: 4px;
-}
-.modal-sub { font-size: 13px; font-weight: 300; color: var(--muted); margin-bottom: 22px; }
-.form-group { margin-bottom: 13px; }
-.form-label {
-  display: block; font-size: 10px; font-weight: 500;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 7px;
-}
-.form-input {
-  width: 100%;
-  background: hsl(185, 18%, 97%);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 14px 16px;
-  font-family: inherit; font-size: 15px; font-weight: 300;
-  color: var(--fg); outline: none;
-  transition: border-color 0.15s;
-  -webkit-appearance: none;
-}
-.form-input::placeholder { color: hsl(185, 10%, 68%); }
-.form-input:focus { border-color: var(--teal); }
-.modal-submit {
-  width: 100%; min-height: 54px;
-  background: var(--teal); color: white;
-  border: none; border-radius: 100px;
-  font-family: inherit; font-size: 15px; font-weight: 500;
-  cursor: pointer; margin-top: 6px;
-  box-shadow: 0 8px 24px hsl(183, 52%, 36%, 0.28);
-  transition: transform 0.1s, opacity 0.1s;
-}
-.modal-submit:active { transform: scale(0.985); opacity: 0.9; }
-.modal-fine {
-  font-size: 11px; font-weight: 300; color: var(--muted);
-  text-align: center; margin-top: 10px; line-height: 1.6;
+@media (min-width: 440px) {
+  .shell {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
 }
 </style>
 </head>
 <body>
+<div class="shell">
 
-<!-- NAV -->
-<nav class="rise-1">
-  <div class="wordmark">Cool <span>Masters</span></div>
-  <div class="nav-loc"><span class="nav-dot"></span> Las Vegas, NV</div>
-</nav>
+  <!-- HEADER -->
+  <header class="hdr rise-1">
+    <div class="wordmark">Cool <b>Masters</b></div>
+    <span class="step-label" id="step-label">Step 1 of 3</span>
+  </header>
 
-<!-- HERO STAGE -->
-<div class="stage rise-2">
-  <div class="stage-label">Event Cooler Rentals</div>
-  <div class="stage-product">
-    <div class="glow-disc"></div>
-    <img class="product-img floating" id="stage-img" src="public/photos/cooler-lg.jpg" alt="Swamp cooler">
+  <!-- PROGRESS -->
+  <div class="progress rise-1">
+    <div class="progress-seg done" id="seg-0"><span class="progress-fill"></span></div>
+    <div class="progress-seg" id="seg-1"><span class="progress-fill"></span></div>
+    <div class="progress-seg" id="seg-2"><span class="progress-fill"></span></div>
   </div>
-  <div class="stage-caption" id="stage-caption">Drop & Go — most popular</div>
-</div>
 
-<!-- HEADLINE -->
-<div class="headline-block rise-3">
-  <div class="hl-eyebrow">Las Vegas Events</div>
-  <h1 class="hl-h1">Keep it<br><em>cool</em> out there.</h1>
-  <p class="hl-body">Portable swamp coolers for outdoor parties, weddings, and anything Las Vegas throws at you.</p>
-  <div class="tag-row">
-    <span class="tag">Parties</span>
-    <span class="tag">Weddings</span>
-    <span class="tag">Quinceañeras</span>
-    <span class="tag">Birthdays</span>
-    <span class="tag">Events</span>
+  <!-- SCREENS -->
+  <div class="screens">
+
+    <!-- SCREEN 1: PACKAGE -->
+    <div class="screen active" id="s1">
+      <div class="pkg-hero rise-2">
+        <div class="glow-disc"></div>
+        <img class="pkg-hero-img is-floating" id="pkg-img" src="public/photos/cooler-sm.jpg" alt="Swamp cooler">
+        <div class="pkg-nav">
+          <button class="pkg-arrow" onclick="shiftPkg(-1)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="pkg-arrow" onclick="shiftPkg(1)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="pkg-dots">
+          <div class="pkg-dot on" id="d0"></div>
+          <div class="pkg-dot" id="d1"></div>
+          <div class="pkg-dot" id="d2"></div>
+        </div>
+      </div>
+      <div class="pkg-info rise-3">
+        <div class="pkg-eyebrow">Package <span id="pkg-index">1</span> of 3</div>
+        <div class="pkg-name" id="pkg-name">Pickup &amp; Save</div>
+        <div class="pkg-desc" id="pkg-desc">You pick up and return. The most affordable way to cool your outdoor event.</div>
+        <div class="pkg-price-block">
+          <span class="pkg-price" id="pkg-price">$80</span>
+          <span class="pkg-price-unit">per cooler</span>
+        </div>
+        <div class="pkg-includes rise-4" id="pkg-includes">
+          <div class="pkg-include">
+            <div class="pkg-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            You pick up at our location
+          </div>
+          <div class="pkg-include">
+            <div class="pkg-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            You return after your event
+          </div>
+          <div class="pkg-include">
+            <div class="pkg-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Best price, fully cleaned unit
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUANTITY -->
+    <div class="screen" id="s2">
+      <div class="qty-screen">
+        <div class="screen-eyebrow">How many?</div>
+        <div class="screen-title">Choose your quantity</div>
+        <div class="qty-selected-pkg">
+          <span class="qty-pkg-name" id="qty-pkg-name">Pickup &amp; Save</span>
+          <span class="qty-pkg-price" id="qty-pkg-price">$80 / cooler</span>
+        </div>
+        <div class="stepper">
+          <button class="stepper-btn" onclick="changeQty(-1)">−</button>
+          <div>
+            <div class="stepper-num" id="stepper-num">2</div>
+          </div>
+          <button class="stepper-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <span class="stepper-label" id="stepper-label">coolers</span>
+        <div class="total-card">
+          <div class="total-left-col">
+            <span class="total-title">Estimated total</span>
+            <span class="total-breakdown" id="total-breakdown">2 coolers · $80 each</span>
+          </div>
+          <span class="total-amount" id="total-amount">$160</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: DETAILS -->
+    <div class="screen" id="s3">
+      <div class="details-screen">
+        <div class="screen-eyebrow">Almost done</div>
+        <div class="screen-title">Your details</div>
+        <div class="summary-bar" id="summary-bar">
+          <span class="summary-pill blue" id="sum-pkg">Pickup &amp; Save</span>
+          <span class="summary-pill" id="sum-qty">2 coolers</span>
+          <span class="summary-pill" id="sum-price">$160</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your name</label>
+          <input class="form-input" type="text" placeholder="First and last name" id="f-name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone number</label>
+          <input class="form-input" type="tel" placeholder="(702) 000-0000" id="f-phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Event date</label>
+          <input class="form-input" type="date" id="f-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Neighborhood or zip code</label>
+          <input class="form-input" type="text" placeholder="e.g. Summerlin, 89117" id="f-zip">
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: SUCCESS -->
+    <div class="screen" id="s4">
+      <div class="success-screen">
+        <div class="success-icon">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline class="check-path" points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <div class="success-title">Request sent!</div>
+        <p class="success-body">We'll call or text you within a few hours to confirm your coolers and date.</p>
+        <div class="success-detail">
+          <div class="success-row">
+            <span class="success-row-label">Package</span>
+            <span class="success-row-val" id="conf-pkg">—</span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-label">Quantity</span>
+            <span class="success-row-val" id="conf-qty">—</span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-label">Estimated total</span>
+            <span class="success-row-val" id="conf-price">—</span>
+          </div>
+          <div class="success-row">
+            <span class="success-row-label">Event date</span>
+            <span class="success-row-val" id="conf-date">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
-</div>
 
-<!-- PACKAGES -->
-<div class="pkg-section rise-4">
-  <div class="section-label">Pick a package</div>
-
-  <div class="pkg-tabs">
-    <button class="pkg-tab" id="tab-0" onclick="setPkg(0)">
-      <span class="tab-name">Pickup<br>&amp; Save</span>
-      <span class="tab-price">$80</span>
+  <!-- FOOTER -->
+  <div class="foot" id="foot">
+    <button class="btn-primary" id="btn-next" onclick="next()">
+      <span id="btn-label">Choose this package</span>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </button>
-    <button class="pkg-tab active" id="tab-1" onclick="setPkg(1)">
-      <span class="tab-name">Drop<br>&amp; Go</span>
-      <span class="tab-price">$100</span>
-    </button>
-    <button class="pkg-tab" id="tab-2" onclick="setPkg(2)">
-      <span class="tab-name">Party<br>Ready</span>
-      <span class="tab-price">$125</span>
-    </button>
+    <button class="btn-back" id="btn-back" onclick="back()" style="display:none">← Go back</button>
   </div>
 
-  <div class="pkg-detail" id="pkg-detail">
-    <div class="detail-top">
-      <div class="detail-left">
-        <div class="detail-name" id="d-name">Drop &amp; Go</div>
-        <div class="detail-desc" id="d-desc">We deliver and pick it up. Zero effort on your end.</div>
-      </div>
-      <div class="detail-price-col">
-        <div class="detail-price" id="d-price">$100</div>
-        <div class="detail-per">per cooler</div>
-      </div>
-    </div>
-    <div class="detail-img-wrap">
-      <img class="detail-img" id="d-img" src="public/photos/cooler-lg.jpg" alt="Cooler">
-    </div>
-    <div class="detail-features" id="d-features">
-      <div class="detail-feature">
-        <span class="feat-check"><svg width="9" height="9" fill="none" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-        We deliver to your location
-      </div>
-      <div class="detail-feature">
-        <span class="feat-check"><svg width="9" height="9" fill="none" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-        We pick it up after your event
-      </div>
-      <div class="detail-feature">
-        <span class="feat-check"><svg width="9" height="9" fill="none" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-        Fully cleaned, ready to use
-      </div>
-    </div>
-  </div>
 </div>
-
-<!-- QUANTITY -->
-<div class="qty-section rise-5">
-  <div class="qty-card">
-    <div>
-      <span class="qty-label">How many coolers?</span>
-      <span class="qty-total" id="qty-total">$200</span>
-      <span class="qty-breakdown" id="qty-breakdown">2 coolers · $100 each</span>
-    </div>
-    <div class="qty-ctrl">
-      <button class="qty-btn" onclick="changeQty(-1)">−</button>
-      <span class="qty-num" id="qty-num">2</span>
-      <button class="qty-btn" onclick="changeQty(1)">+</button>
-    </div>
-  </div>
-</div>
-
-<!-- CTA -->
-<div class="cta-section">
-  <button class="cta-btn" onclick="openModal()">
-    <div>
-      <span class="cta-pkg" id="cta-pkg">Drop &amp; Go</span>
-      <span class="cta-label">Book your event →</span>
-    </div>
-    <span class="cta-price" id="cta-price">$200</span>
-  </button>
-</div>
-
-<!-- TRUST -->
-<div class="trust-row">
-  <div class="trust-pill"><span class="trust-icon">⚡</span> Same-day delivery available</div>
-  <div class="trust-pill"><span class="trust-icon">🧼</span> Cleaned before every rental</div>
-  <div class="trust-pill"><span class="trust-icon">📍</span> Las Vegas &amp; surrounding areas</div>
-  <div class="trust-pill"><span class="trust-icon">📞</span> We call or text to confirm</div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-wm">Cool <span>Masters</span></div>
-  <div class="footer-loc">Las Vegas, NV</div>
-</footer>
-
-<!-- MODAL -->
-<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">Request your coolers</div>
-    <p class="modal-sub" id="modal-sub">Drop &amp; Go · 2 coolers · $200</p>
-    <div class="form-group">
-      <label class="form-label">Your name</label>
-      <input class="form-input" type="text" placeholder="First and last name">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Phone number</label>
-      <input class="form-input" type="tel" placeholder="(702) 000-0000">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Event date</label>
-      <input class="form-input" type="date">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Neighborhood or zip code</label>
-      <input class="form-input" type="text" placeholder="e.g. Summerlin, 89117">
-    </div>
-    <button class="modal-submit" onclick="closeModal()">Send request</button>
-    <p class="modal-fine">This doesn't confirm your booking. We'll call or text to lock it in.</p>
-  </div>
-</div>
-
 <script>
 const pkgs = [
   {
-    name: 'Pickup &amp; Save', price: 80,
     img: 'public/photos/cooler-sm.jpg',
-    desc: 'You pick up and return. Best price, full clean.',
-    caption: 'Pickup & Save — most affordable',
-    features: ['You pick up at our location', 'You return after your event', 'Fully cleaned, ready to use']
+    name: 'Pickup &amp; Save',
+    desc: 'You pick up and return. The most affordable way to cool your outdoor event.',
+    price: 80,
+    includes: ['You pick up at our location','You return after your event','Best price, fully cleaned unit']
   },
   {
-    name: 'Drop &amp; Go', price: 100,
     img: 'public/photos/cooler-lg.jpg',
-    desc: 'We deliver and pick it up. Zero effort on your end.',
-    caption: 'Drop & Go — most popular',
-    features: ['We deliver to your location', 'We pick it up after your event', 'Fully cleaned, ready to use']
+    name: 'Drop &amp; Go',
+    desc: 'We deliver and pick it up. Zero effort on your end — perfect for hosted events.',
+    price: 100,
+    includes: ['We deliver to your location','We pick it up after your event','Cooler is set down and ready']
   },
   {
-    name: 'Party Ready', price: 125,
     img: 'public/photos/portacool.jpg',
-    desc: 'Full service. We deliver, set up, and handle pickup.',
-    caption: 'Party Ready — full service',
-    features: ['We deliver to your location', 'We position and set up the cooler', 'Full pickup and removal included']
+    name: 'Party Ready',
+    desc: "Full service. We deliver, set up for optimal airflow, and pick up when you're done.",
+    price: 125,
+    includes: ['We deliver to your location','We position and set up the cooler','Full pickup and removal included']
   }
 ];
-let sel = 1, qty = 2;
 
-function setPkg(i) {
-  sel = i;
-  const p = pkgs[i];
-  // tabs
-  document.querySelectorAll('.pkg-tab').forEach((t, j) => t.classList.toggle('active', j === i));
-  // detail card swap with fade
-  const dImg = document.getElementById('d-img');
-  dImg.style.opacity = '0';
-  dImg.style.transform = 'scale(0.9)';
+let pkgIdx = 0, qty = 2, step = 1;
+let totalFrom = 160;
+
+/* ── RENDER PACKAGE with 3D flip ── */
+function renderPkg() {
+  const p = pkgs[pkgIdx];
+  const img = document.getElementById('pkg-img');
+  // 3D flip: out
+  img.classList.remove('is-floating');
+  img.classList.add('flip-out-anim');
   setTimeout(() => {
-    dImg.src = p.img;
-    dImg.onload = () => {
-      dImg.style.opacity = '1';
-      dImg.style.transform = 'scale(1)';
+    img.src = p.img;
+    img.onload = () => {
+      img.classList.remove('flip-out-anim');
+      img.classList.add('flip-in-anim');
+      setTimeout(() => {
+        img.classList.remove('flip-in-anim');
+        img.classList.add('is-floating');
+      }, 300);
     };
   }, 180);
-  document.getElementById('d-name').innerHTML = p.name;
-  document.getElementById('d-desc').textContent = p.desc;
-  document.getElementById('d-price').textContent = '$' + p.price;
-  document.getElementById('d-features').innerHTML = p.features.map(f => `
-    <div class="detail-feature">
-      <span class="feat-check"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-      ${f}
+
+  document.getElementById('pkg-name').innerHTML   = p.name;
+  document.getElementById('pkg-desc').textContent  = p.desc;
+  document.getElementById('pkg-price').textContent = '$' + p.price;
+  document.getElementById('pkg-index').textContent = pkgIdx + 1;
+  document.querySelectorAll('.pkg-dot').forEach((d,i) => d.classList.toggle('on', i === pkgIdx));
+  const inc = document.getElementById('pkg-includes');
+  inc.innerHTML = p.includes.map(t => `
+    <div class="pkg-include">
+      <div class="pkg-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      ${t}
     </div>`).join('');
-  // stage image
-  const sImg = document.getElementById('stage-img');
-  sImg.style.opacity = '0';
-  setTimeout(() => {
-    sImg.src = p.img;
-    sImg.onload = () => { sImg.style.opacity = '1'; };
-  }, 120);
-  document.getElementById('stage-caption').textContent = p.caption;
-  update();
+}
+
+function shiftPkg(d) {
+  pkgIdx = (pkgIdx + 3 + d) % 3;
+  renderPkg();
+}
+
+/* ── QUANTITY ── */
+function updateQtyScreen() {
+  const p = pkgs[pkgIdx];
+  document.getElementById('qty-pkg-name').innerHTML  = p.name;
+  document.getElementById('qty-pkg-price').textContent = '$' + p.price + ' / cooler';
+  document.getElementById('stepper-num').textContent = qty;
+  document.getElementById('stepper-label').textContent = qty === 1 ? 'cooler' : 'coolers';
+  document.getElementById('total-breakdown').textContent = `${qty} cooler${qty>1?'s':''} · $${p.price} each`;
+  const newTotal = p.price * qty;
+  animateCount(document.getElementById('total-amount'), totalFrom, newTotal, '$');
+  totalFrom = newTotal;
 }
 
 function changeQty(d) {
   qty = Math.max(1, Math.min(10, qty + d));
-  update();
+  // bounce the number
+  const num = document.getElementById('stepper-num');
+  num.classList.remove('bounce-anim');
+  void num.offsetWidth;
+  num.classList.add('bounce-anim');
+  num.addEventListener('animationend', () => num.classList.remove('bounce-anim'), { once: true });
+  updateQtyScreen();
 }
 
-function update() {
-  const p = pkgs[sel];
-  const total = p.price * qty;
-  document.getElementById('qty-total').textContent = '$' + total;
-  document.getElementById('qty-breakdown').textContent = qty + ' cooler' + (qty > 1 ? 's' : '') + ' · $' + p.price + ' each';
-  document.getElementById('qty-num').textContent = qty;
-  document.getElementById('cta-pkg').innerHTML = p.name;
-  document.getElementById('cta-price').textContent = '$' + total;
+/* ── COUNT-UP ── */
+function animateCount(el, from, to, prefix) {
+  const dur = 400;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(from + (to - from) * ease);
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = prefix + to;
+  }
+  requestAnimationFrame(tick);
 }
 
-function openModal() {
-  const p = pkgs[sel];
-  document.getElementById('modal-sub').innerHTML = p.name + ' · ' + qty + ' cooler' + (qty > 1 ? 's' : '') + ' · $' + (p.price * qty);
-  document.getElementById('modal-bg').classList.add('open');
-  document.body.style.overflow = 'hidden';
+/* ── SUMMARY ── */
+function updateSummary() {
+  const p = pkgs[pkgIdx];
+  document.getElementById('sum-pkg').innerHTML   = p.name;
+  document.getElementById('sum-qty').textContent = qty + ' cooler' + (qty > 1 ? 's' : '');
+  document.getElementById('sum-price').textContent = '$' + (p.price * qty);
 }
-function closeModal(e) {
-  if (!e || e.target === document.getElementById('modal-bg')) {
-    document.getElementById('modal-bg').classList.remove('open');
-    document.body.style.overflow = '';
+
+/* ── NAVIGATION ── */
+function goTo(n) {
+  ['s1','s2','s3','s4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','past');
+    if (i + 1 === n) el.classList.add('active');
+    else if (i + 1 < n) el.classList.add('past');
+  });
+  ['seg-0','seg-1','seg-2'].forEach((id, i) => {
+    const seg = document.getElementById(id);
+    const wasDone = seg.classList.contains('done');
+    seg.classList.toggle('done', i < n);
+    // re-trigger fill animation
+    if (!wasDone && i < n) {
+      const fill = seg.querySelector('.progress-fill');
+      fill.style.animation = 'none';
+      void fill.offsetWidth;
+      fill.style.animation = '';
+    }
+  });
+  const labels = ['Step 1 of 3','Step 2 of 3','Step 3 of 3',''];
+  document.getElementById('step-label').textContent = labels[n-1] || '';
+  const btnLabels = ['Choose this package','Confirm quantity','Send request',''];
+  document.getElementById('btn-label').textContent  = btnLabels[n-1] || '';
+  document.getElementById('btn-back').style.display  = n > 1 && n < 4 ? '' : 'none';
+  document.getElementById('foot').style.display      = n < 4 ? '' : 'none';
+  step = n;
+}
+
+function next() {
+  if (step === 1) {
+    totalFrom = pkgs[pkgIdx].price * qty;
+    updateQtyScreen();
+    goTo(2);
+  } else if (step === 2) {
+    updateSummary();
+    goTo(3);
+  } else if (step === 3) {
+    const p = pkgs[pkgIdx];
+    document.getElementById('conf-pkg').innerHTML   = p.name;
+    document.getElementById('conf-qty').textContent = qty + ' cooler' + (qty>1?'s':'');
+    document.getElementById('conf-price').textContent = '$' + (p.price * qty);
+    const dateVal = document.getElementById('f-date').value;
+    document.getElementById('conf-date').textContent = dateVal
+      ? new Date(dateVal + 'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
+      : 'TBD';
+    // reset + replay check animation
+    const path = document.querySelector('.check-path');
+    path.style.animation = 'none';
+    const icon = document.querySelector('.success-icon');
+    icon.style.animation = 'none';
+    void icon.offsetWidth;
+    icon.style.animation = '';
+    void path.offsetWidth;
+    path.style.animation = '';
+    goTo(4);
   }
 }
 
-// 3D tilt on the detail card
-const card = document.getElementById('pkg-detail');
-function applyTilt(x, y, w, h) {
-  const rx = ((y / h) - 0.5) * -14;
-  const ry = ((x / w) - 0.5) * 14;
-  card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
-  card.style.boxShadow = `${-ry * 1.5}px ${rx * 1.5}px 32px hsl(183,30%,20%,0.12)`;
+function back() {
+  if (step > 1) goTo(step - 1);
 }
-function resetTilt() {
-  card.style.transition = 'transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s';
-  card.style.transform = '';
-  card.style.boxShadow = '';
-  setTimeout(() => { card.style.transition = ''; }, 420);
-}
-card.addEventListener('mousemove', e => {
-  const r = card.getBoundingClientRect();
-  applyTilt(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
-});
-card.addEventListener('mouseleave', resetTilt);
-card.addEventListener('touchmove', e => {
-  const t = e.touches[0];
-  const r = card.getBoundingClientRect();
-  applyTilt(t.clientX - r.left, t.clientY - r.top, r.width, r.height);
-}, { passive: true });
-card.addEventListener('touchend', resetTilt);
+
+renderPkg();
 </script>
 </body>
 </html>
